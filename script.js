@@ -365,20 +365,41 @@
     });
   }
 
-  $("#copy-btn").addEventListener("click", async () => {
+  function copyMessage() {
     const text = message();
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (_) {
-      // fallback for file:// or older browsers
+    const fallback = () => {
+      // for file:// pages or older browsers
       const ta = document.createElement("textarea");
       ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch (__) {}
+      try { document.execCommand("copy"); } catch (_) {}
       ta.remove();
-    }
+    };
+    // started inside the tap itself, so it still works when Messenger opens right after
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fallback);
+    else fallback();
+  }
+
+  $("#copy-btn").addEventListener("click", () => {
+    copyMessage();
     toast(`Copied! Paste it to ${fromName} 💌`);
   });
+
+  // Messenger: copies her pick, then opens a chat with you (m.me can't pre-type a message).
+  const messengerBtn = $("#messenger-btn");
+  const messengerUser = String(cfg.messengerUsername || "")
+    .trim()
+    .replace(/^https?:\/\//, "")
+    .replace(/^(www\.|m\.)?(facebook\.com|m\.me)\//, "")
+    .replace(/[/?#].*$/, "");
+  if (/^[A-Za-z0-9.]+$/.test(messengerUser)) {
+    messengerBtn.href = `https://m.me/${messengerUser}`;
+    messengerBtn.hidden = false;
+    messengerBtn.addEventListener("click", () => {
+      copyMessage();
+      toast("Copied! Just paste it in our chat 💌");
+    });
+  }
 
   /* ---------- gift surprise ---------- */
   const gift = $("#gift");
