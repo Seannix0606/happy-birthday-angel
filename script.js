@@ -1,6 +1,9 @@
 (() => {
   const cfg = window.BIRTHDAY || {};
-  const photos = Array.isArray(window.PHOTOS) ? window.PHOTOS : [];
+  // Each photo is { src, caption }; plain strings still work (no caption).
+  const photos = (Array.isArray(window.PHOTOS) ? window.PHOTOS : []).map((p) =>
+    typeof p === "string" ? { src: p, caption: "" } : { src: p.src, caption: p.caption || "" }
+  );
   const $ = (sel) => document.querySelector(sel);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -169,20 +172,26 @@
       '<div class="empty-collage">No photos yet. Drop them into the <b>images/</b> folder and run <code>update-photos.ps1</code>.</div>';
     collage.style.display = "block";
   }
-  photos.forEach((src, i) => {
+  photos.forEach(({ src, caption }, i) => {
     const btn = document.createElement("button");
     btn.className = "polaroid";
     btn.type = "button";
     btn.style.setProperty("--tilt", ((i * 37) % 9) - 4 + "deg");
     btn.style.setProperty("--delay", i * 0.08 + "s");
-    btn.setAttribute("aria-label", `Open photo ${i + 1}`);
+    btn.setAttribute("aria-label", `Open photo ${i + 1}${caption ? ": " + caption : ""}`);
     const img = document.createElement("img");
     img.src = src;
-    img.alt = `Us, photo ${i + 1}`;
+    img.alt = caption || `Us, photo ${i + 1}`;
     img.loading = "lazy";
     img.decoding = "async";
     img.onerror = () => btn.remove(); // skip missing / non-image files gracefully
     btn.appendChild(img);
+    if (caption) {
+      const cap = document.createElement("span");
+      cap.className = "polaroid-caption";
+      cap.textContent = caption;
+      btn.appendChild(cap);
+    }
     btn.addEventListener("click", () => openLightbox(i));
     collage.appendChild(btn);
   });
@@ -192,8 +201,10 @@
   let lbIndex = 0;
   function openLightbox(i) {
     lbIndex = (i + photos.length) % photos.length;
-    lbImg.src = photos[lbIndex];
-    lbImg.alt = `Photo ${lbIndex + 1} of ${photos.length}`;
+    const { src, caption } = photos[lbIndex];
+    lbImg.src = src;
+    lbImg.alt = caption || `Photo ${lbIndex + 1} of ${photos.length}`;
+    $("#lb-caption").textContent = caption;
     lb.hidden = false;
     document.body.style.overflow = "hidden";
   }
