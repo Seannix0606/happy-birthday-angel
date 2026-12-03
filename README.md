@@ -20,7 +20,7 @@ Photos live in **`images/`**. They're listed in **`photos.js`** in the order the
 
 To add, remove or replace photos:
 
-1. Put the image files (`.jpg`, `.png`, `.webp`, …) in `images/`. Any filenames work.
+1. Put the image files (`.jpg`, `.png`, `.webp` and so on) in `images/`. Any filenames work.
 2. In PowerShell, from this folder, run:
 
    ```powershell
@@ -29,7 +29,7 @@ To add, remove or replace photos:
 
    That rewrites `photos.js` to list every image in `images/`, sorted by filename. You can also edit `photos.js` by hand to change the order.
 
-Tip: phone photos are often 3–9 MB. Smaller files (around 1600 px on the long side) load much faster on her phone. The nine photos already in `images/` were shrunk this way, with location and other metadata removed.
+Tip: phone photos are often 3 to 9 MB. Smaller files (around 1600 px on the long side) load much faster on her phone. The nine photos already in `images/` were shrunk this way, with location and other metadata removed.
 
 ## Run it locally
 

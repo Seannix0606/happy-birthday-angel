@@ -1,4 +1,4 @@
-// ✏️  EDIT ME — everything personal lives here.
+// ✏️  EDIT ME: everything personal lives here.
 window.BIRTHDAY = {
   // Her name, shown in the big greeting.
   herName: "Angel",
@@ -20,8 +20,8 @@ window.BIRTHDAY = {
   // Dinner options. Add, remove or rename freely.
   // A "Your choice" card (where she types her own pick) is always added at the end.
   dinnerOptions: [
-    { emoji: "🔥", name: "SPICY Samgyupsal", blurb: "Escario, Cebu · unli grill night" },
-    { emoji: "🍲", name: "Pochero Kinaraan", blurb: "Mabolo · cozy & sabaw-y" },
+    { emoji: "🔥", name: "SPICY Samgyupsal", blurb: "Unli grill in Escario" },
+    { emoji: "🍲", name: "Pochero Kinaraan", blurb: "Cozy sabaw in Mabolo" },
     { emoji: "🍔", name: "Zark's Burgers", blurb: "Big burgers, no regrets" },
   ],
 };

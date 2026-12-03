@@ -86,7 +86,7 @@
   const noBtn = $("#gate-no");
   const hint = $("#gate-hint");
   const noLabels = ["No", "Are you sure?", "Really?? 🥲", "Think again!", "Nice try 😜", "Nope, can't", "Just press Yes!", "😤", "Wrong button!"];
-  const hints = ["Try to press no 😏", "Hehe, too slow 😝", "It doesn't want to be pressed", "Yes is right there… 👀", "You'll never catch it 😂", "Just give up and press Yes 💕"];
+  const hints = ["Try to press no 😏", "Hehe, too slow 😝", "It doesn't want to be pressed", "Yes is right there 👀", "You'll never catch it 😂", "Just give up and press Yes 💕"];
   let tries = 0;
   document.body.classList.add("gated");
 
@@ -166,7 +166,7 @@
   const collage = $("#collage");
   if (!photos.length) {
     collage.innerHTML =
-      '<div class="empty-collage">No photos yet — drop them into the <b>images/</b> folder and run <code>update-photos.ps1</code>.</div>';
+      '<div class="empty-collage">No photos yet. Drop them into the <b>images/</b> folder and run <code>update-photos.ps1</code>.</div>';
     collage.style.display = "block";
   }
   photos.forEach((src, i) => {
@@ -178,7 +178,7 @@
     btn.setAttribute("aria-label", `Open photo ${i + 1}`);
     const img = document.createElement("img");
     img.src = src;
-    img.alt = `Us — photo ${i + 1}`;
+    img.alt = `Us, photo ${i + 1}`;
     img.loading = "lazy";
     img.decoding = "async";
     img.onerror = () => btn.remove(); // skip missing / non-image files gracefully
@@ -240,7 +240,7 @@
     return b;
   });
 
-  // Last card: "Your choice" — opens a text box so she can type her own pick.
+  // Last card: "Your choice" opens a text box so she can type her own pick.
   const otherBox = $("#other");
   const customBtn = document.createElement("button");
   customBtn.type = "button";
@@ -335,7 +335,7 @@
     toast._t = setTimeout(() => (t.textContent = ""), 3500);
   }
 
-  // Native share sheet (phones) — she picks the app & recipient herself.
+  // Native share sheet (phones): she picks the app & recipient herself.
   const shareBtn = $("#share-btn");
   if (navigator.share) {
     shareBtn.hidden = false;
@@ -344,7 +344,7 @@
     });
   }
 
-  // Prefilled SMS to you — only if you put your number in config.js.
+  // Prefilled SMS to you, only if you put your number in config.js.
   const smsBtn = $("#sms-btn");
   if (cfg.myPhone) {
     smsBtn.hidden = false;
