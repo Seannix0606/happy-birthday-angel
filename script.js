@@ -79,7 +79,72 @@
   }
 
   $("#celebrate").addEventListener("click", bigCelebration);
-  setTimeout(bigCelebration, 700); // welcome burst
+
+  /* ---------- "Do you love me?" gate: No runs away, only Yes gets in ---------- */
+  const gate = $("#gate");
+  const yesBtn = $("#gate-yes");
+  const noBtn = $("#gate-no");
+  const hint = $("#gate-hint");
+  const noLabels = ["No", "Are you sure?", "Really?? 🥲", "Think again!", "Nice try 😜", "Nope, can't", "Just press Yes!", "😤", "Wrong button!"];
+  const hints = ["Try to press no 😏", "Hehe, too slow 😝", "It doesn't want to be pressed", "Yes is right there… 👀", "You'll never catch it 😂", "Just give up and press Yes 💕"];
+  let tries = 0;
+  document.body.classList.add("gated");
+
+  function runAway(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    tries++;
+    noBtn.textContent = noLabels[tries % noLabels.length];
+    hint.textContent = hints[Math.min(tries, hints.length - 1)];
+    yesBtn.style.transform = `scale(${Math.min(1 + tries * 0.08, 1.7)})`;
+
+    if (!noBtn.classList.contains("running")) {
+      // pin it where it is right now, then switch to free-roaming
+      const r0 = noBtn.getBoundingClientRect();
+      noBtn.style.left = r0.left + "px";
+      noBtn.style.top = r0.top + "px";
+      noBtn.classList.add("running");
+      noBtn.getBoundingClientRect(); // let the start position apply before moving
+    }
+    const nb = noBtn.getBoundingClientRect();
+    const yb = yesBtn.getBoundingClientRect();
+    const pad = 12;
+    const maxX = innerWidth - nb.width - pad;
+    const maxY = innerHeight - nb.height - pad;
+    let x, y, n = 0;
+    do {
+      x = pad + Math.random() * Math.max(0, maxX - pad);
+      y = pad + Math.random() * Math.max(0, maxY - pad);
+      n++;
+      // stay away from the Yes button and from where it just was
+    } while (
+      n < 40 &&
+      ((x < yb.right + 16 && x + nb.width > yb.left - 16 && y < yb.bottom + 16 && y + nb.height > yb.top - 16) ||
+        Math.hypot(x - nb.left, y - nb.top) < 120)
+    );
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+  // pointerdown fires before a tap becomes a click, so it moves before she can press it
+  noBtn.addEventListener("pointerdown", runAway);
+  noBtn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") runAway(e); });
+  noBtn.addEventListener("click", (e) => {
+    // keyboard Enter/Space (detail 0) also runs away; a tap was already handled on pointerdown
+    if (e.detail === 0) runAway(e);
+    else { e.preventDefault(); e.stopPropagation(); }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    gate.classList.add("leaving");
+    noBtn.classList.remove("running");
+    noBtn.hidden = true;
+    document.body.classList.remove("gated");
+    bigCelebration();
+    // replay the name "pop" now that she can actually see it
+    document.querySelectorAll(".hero .her-name").forEach((el) => {
+      el.style.animation = "none"; el.offsetWidth; el.style.animation = "";
+    });
+    setTimeout(() => { gate.hidden = true; }, 650);
+  });
 
   /* ---------- floating hearts & balloons ---------- */
   const floaties = $(".floaties");

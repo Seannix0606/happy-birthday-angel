@@ -12,6 +12,19 @@
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="floaties" aria-hidden="true"></div>
 
+  <!-- 0. The question (shown first, until she presses Yes) -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-q">
+    <div class="gate-card">
+      <div class="gate-emoji" aria-hidden="true">🥺</div>
+      <h2 id="gate-q">Do you love me?</h2>
+      <p class="gate-hint" id="gate-hint">Try to press no 😏</p>
+      <div class="gate-buttons">
+        <button class="btn btn-primary gate-yes" id="gate-yes">Yes 💖</button>
+        <button class="btn btn-ghost gate-no" id="gate-no">No</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 1. Greeting -->
   <header class="hero">
     <p class="eyebrow">Today is a very important day</p>
