@@ -6,16 +6,6 @@ window.BIRTHDAY = {
   // Your name, used to sign the notes.
   fromName: "Babu",
 
-  // Optional: your phone number (with country code, e.g. "+15551234567").
-  // If set, the "Text it to me" button opens her Messages app with the choice
-  // already typed in. Leave "" to hide that button.
-  myPhone: "",
-
-  // Optional: your Messenger / Facebook username (the part after facebook.com/ or m.me/).
-  // If set, a "Send on Messenger" button copies her pick and opens your chat,
-  // so she just pastes and sends. Leave "" to hide that button.
-  messengerUsername: "",
-
   // The note revealed when she opens the gift box. Use \n for a new line.
   surpriseNote:
     "Another year of you, and I still can't believe I get to be the one beside you.\n" +

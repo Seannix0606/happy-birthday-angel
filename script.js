@@ -346,25 +346,6 @@
     toast._t = setTimeout(() => (t.textContent = ""), 3500);
   }
 
-  // Native share sheet (phones): she picks the app & recipient herself.
-  const shareBtn = $("#share-btn");
-  if (navigator.share) {
-    shareBtn.hidden = false;
-    shareBtn.addEventListener("click", async () => {
-      try { await navigator.share({ text: message() }); } catch (_) { /* cancelled */ }
-    });
-  }
-
-  // Prefilled SMS to you, only if you put your number in config.js.
-  const smsBtn = $("#sms-btn");
-  if (cfg.myPhone) {
-    smsBtn.hidden = false;
-    smsBtn.addEventListener("click", () => {
-      const sep = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "&" : "?";
-      smsBtn.href = `sms:${encodeURIComponent(cfg.myPhone)}${sep}body=${encodeURIComponent(message())}`;
-    });
-  }
-
   function copyMessage() {
     const text = message();
     const fallback = () => {
@@ -375,7 +356,6 @@
       try { document.execCommand("copy"); } catch (_) {}
       ta.remove();
     };
-    // started inside the tap itself, so it still works when Messenger opens right after
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fallback);
     else fallback();
   }
@@ -384,22 +364,6 @@
     copyMessage();
     toast(`Copied! Paste it to ${fromName} 💌`);
   });
-
-  // Messenger: copies her pick, then opens a chat with you (m.me can't pre-type a message).
-  const messengerBtn = $("#messenger-btn");
-  const messengerUser = String(cfg.messengerUsername || "")
-    .trim()
-    .replace(/^https?:\/\//, "")
-    .replace(/^(www\.|m\.)?(facebook\.com|m\.me)\//, "")
-    .replace(/[/?#].*$/, "");
-  if (/^[A-Za-z0-9.]+$/.test(messengerUser)) {
-    messengerBtn.href = `https://m.me/${messengerUser}`;
-    messengerBtn.hidden = false;
-    messengerBtn.addEventListener("click", () => {
-      copyMessage();
-      toast("Copied! Just paste it in our chat 💌");
-    });
-  }
 
   /* ---------- gift surprise ---------- */
   const gift = $("#gift");

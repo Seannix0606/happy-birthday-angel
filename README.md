@@ -10,7 +10,6 @@ Open **`config.js`** and edit:
 |---|---|
 | `herName` | Name in the big greeting, the dinner ticket and the footer |
 | `fromName` | Your name, used to sign the note |
-| `myPhone` | Optional. Your number with country code (`"+15551234567"`). Adds a **Text it to me** button that opens her Messages app with her dinner pick already typed in |
 | `surpriseNote` | The love note revealed when she taps the present |
 | `dinnerOptions` | The dinner cards: emoji, name and a short line for each. A "Your choice" card where she types her own pick is always added last |
 
@@ -43,11 +42,7 @@ Then open http://localhost:8000.
 
 ## How she sends you her dinner choice
 
-Nothing is sent anywhere automatically. After she locks in her choice, she gets:
-
-- **Send it to me**: the phone's own share sheet (on phones that support it). She picks the app and the person herself.
-- **Text it to me**: shows only if you set `myPhone`. It opens her SMS app with the message ready to send.
-- **Copy**: copies the message so she can paste it anywhere.
+Nothing is sent anywhere automatically. After she locks in her choice, the **Copy** button copies a message like "🎂 My birthday dinner pick: 🔥 SPICY Samgyupsal! Book it 😘" and tells her to paste it to you.
 
 ## Deploy for free
 
