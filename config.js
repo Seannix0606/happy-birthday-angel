@@ -1,10 +1,10 @@
 // ✏️  EDIT ME — everything personal lives here.
 window.BIRTHDAY = {
   // Her name, shown in the big greeting.
-  herName: "My Love",
+  herName: "Angel",
 
   // Your name, used to sign the notes.
-  fromName: "Me",
+  fromName: "Babu",
 
   // Optional: your phone number (with country code, e.g. "+15551234567").
   // If set, the "Text it to me" button opens her Messages app with the choice
@@ -18,14 +18,10 @@ window.BIRTHDAY = {
     "Today is all about you. I love you.",
 
   // Dinner options. Add, remove or rename freely.
+  // A "Your choice" card (where she types her own pick) is always added at the end.
   dinnerOptions: [
-    { emoji: "🍣", name: "Sushi night", blurb: "Rolls, nigiri & too much soy sauce" },
-    { emoji: "🍝", name: "Italian", blurb: "Pasta, wine, candlelight" },
-    { emoji: "🌮", name: "Tacos", blurb: "Margaritas optional (not really)" },
-    { emoji: "🥩", name: "Steakhouse", blurb: "Fancy & dressed up" },
-    { emoji: "🔥", name: "Korean BBQ", blurb: "Grill it ourselves" },
-    { emoji: "🍜", name: "Thai / Ramen", blurb: "Something cozy & spicy" },
-    { emoji: "🍔", name: "Burgers & fries", blurb: "Classic, no regrets" },
-    { emoji: "🏠", name: "I cook for you", blurb: "Your favourite, made at home" },
+    { emoji: "🔥", name: "SPICY Samgyupsal", blurb: "Escario, Cebu · unli grill night" },
+    { emoji: "🍲", name: "Pochero Kinaraan", blurb: "Mabolo · cozy & sabaw-y" },
+    { emoji: "🍔", name: "Zark's Burgers", blurb: "Big burgers, no regrets" },
   ],
 };

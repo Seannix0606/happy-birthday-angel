@@ -12,7 +12,7 @@ Open **`config.js`** and edit:
 | `fromName` | Your name, used to sign the note |
 | `myPhone` | Optional. Your number with country code (`"+15551234567"`). Adds a **Text it to me** button that opens her Messages app with her dinner pick already typed in |
 | `surpriseNote` | The love note revealed when she taps the present |
-| `dinnerOptions` | The dinner cards: emoji, name and a short line for each |
+| `dinnerOptions` | The dinner cards: emoji, name and a short line for each. A "Your choice" card where she types her own pick is always added last |
 
 ## Photos
 

@@ -138,7 +138,9 @@ h2 { font-family: var(--serif); color: var(--wine); font-size: clamp(1.8rem, 6vw
 .option[aria-checked="true"] { border-color: var(--rose); background: #fff0f4; transform: scale(1.04); box-shadow: 0 6px 18px rgba(194,24,91,.2); }
 .option.flash { border-color: var(--gold); background: #fff6e2; }
 
-.other { margin-top: 18px; text-align: left; }
+.other { margin-top: 18px; text-align: left; animation: ticketIn .4s ease; }
+.other[hidden] { display: none; }
+.option.custom { border-style: dashed; }
 .other label { font-weight: 600; color: var(--wine); display: block; margin-bottom: 6px; }
 .other-row { display: flex; gap: 8px; }
 .other-row input {

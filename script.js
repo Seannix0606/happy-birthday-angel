@@ -175,9 +175,33 @@
     return b;
   });
 
+  // Last card: "Your choice" — opens a text box so she can type her own pick.
+  const otherBox = $("#other");
+  const customBtn = document.createElement("button");
+  customBtn.type = "button";
+  customBtn.className = "option custom";
+  customBtn.setAttribute("role", "radio");
+  customBtn.setAttribute("aria-checked", "false");
+  customBtn.innerHTML =
+    '<span class="emoji">✍️</span><span class="name">Your choice</span><span class="blurb">Anywhere you want, just type it</span>';
+  customBtn.addEventListener("click", () => {
+    choice = null;
+    optionButtons.forEach((b) => b.setAttribute("aria-checked", "false"));
+    customBtn.setAttribute("aria-checked", "true");
+    otherBox.hidden = false;
+    confirmBtn.disabled = !otherInput.value.trim();
+    otherInput.focus();
+  });
+  optionsEl.appendChild(customBtn);
+  otherInput.addEventListener("input", () => {
+    if (customBtn.getAttribute("aria-checked") === "true") confirmBtn.disabled = !otherInput.value.trim();
+  });
+
   function select(opt, btn) {
     choice = { emoji: opt.emoji || "🍽️", name: opt.name };
     optionButtons.forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
+    customBtn.setAttribute("aria-checked", String(btn === customBtn));
+    if (btn !== customBtn) otherBox.hidden = true;
     confirmBtn.disabled = false;
   }
 
@@ -186,7 +210,7 @@
   function pickOther() {
     const v = otherInput.value.trim();
     if (!v) { otherInput.focus(); return; }
-    select({ emoji: "✨", name: v }, null);
+    select({ emoji: "✨", name: v }, customBtn);
     confirm();
   }
 
@@ -212,7 +236,10 @@
     })();
   });
 
-  confirmBtn.addEventListener("click", confirm);
+  confirmBtn.addEventListener("click", () => {
+    if (customBtn.getAttribute("aria-checked") === "true") pickOther();
+    else confirm();
+  });
 
   const ticket = $("#ticket");
   const picker = $("#picker");
