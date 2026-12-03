@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#7a1f3d" />
+  <title>Happy Birthday 🎂</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="floaties" aria-hidden="true"></div>
+
+  <!-- 1. Greeting -->
+  <header class="hero">
+    <p class="eyebrow">Today is a very important day</p>
+    <h1>Happy Birthday,<br /><span class="her-name js-her-name">My Love</span></h1>
+    <p class="lede">I made you a little something. Scroll down — there are photos, a decision to make, and a surprise.</p>
+    <button class="btn btn-primary" id="celebrate">🎉 Celebrate</button>
+    <a class="scroll-hint" href="#memories" aria-label="Scroll to photos">↓</a>
+  </header>
+
+  <main>
+    <!-- 2. Photo collage -->
+    <section id="memories" class="section">
+      <h2>Us, so far</h2>
+      <p class="sub">Tap a photo to see it bigger.</p>
+      <div class="collage" id="collage"></div>
+    </section>
+
+    <!-- 3. Dinner picker -->
+    <section id="dinner" class="section">
+      <h2>Birthday dinner: your call</h2>
+      <p class="sub">Pick where we're eating. Anything you want, I'm making it happen.</p>
+
+      <div class="picker" id="picker">
+        <div class="options" id="options" role="radiogroup" aria-label="Dinner options"></div>
+
+        <div class="other">
+          <label for="other-input">Something else?</label>
+          <div class="other-row">
+            <input id="other-input" type="text" maxlength="80" placeholder="e.g. that little place by the river" />
+            <button class="btn btn-ghost" id="other-btn">Pick this</button>
+          </div>
+        </div>
+
+        <div class="picker-actions">
+          <button class="btn btn-ghost" id="spin">🎲 Can't decide? Spin for me</button>
+          <button class="btn btn-primary" id="confirm" disabled>Lock it in 🔒</button>
+        </div>
+      </div>
+
+      <!-- reveal -->
+      <div class="ticket" id="ticket" hidden>
+        <div class="ticket-inner">
+          <p class="ticket-label">Official birthday dinner reservation</p>
+          <div class="ticket-emoji" id="ticket-emoji">🍽️</div>
+          <p class="ticket-choice" id="ticket-choice"></p>
+          <p class="ticket-meta">Table for two · <span class="js-her-name">My Love</span> &amp; <span class="js-from-name">Me</span> · Dress code: birthday girl glow</p>
+          <div class="ticket-actions">
+            <button class="btn btn-primary" id="share-btn" hidden>📤 Send it to me</button>
+            <a class="btn btn-primary" id="sms-btn" hidden>💬 Text it to me</a>
+            <button class="btn btn-ghost" id="copy-btn">📋 Copy</button>
+          </div>
+          <p class="toast" id="toast" role="status" aria-live="polite"></p>
+          <button class="link-btn" id="change-btn">Change my mind</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Surprise -->
+    <section id="surprise" class="section">
+      <h2>One more thing…</h2>
+      <p class="sub">Tap the present.</p>
+      <button class="gift" id="gift" aria-label="Open the present">
+        <span class="gift-lid"></span>
+        <span class="gift-box"></span>
+        <span class="gift-ribbon"></span>
+      </button>
+      <div class="note" id="note" hidden>
+        <p id="note-text"></p>
+        <p class="signature">— <span class="js-from-name">Me</span> ❤️</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Made with love, just for <span class="js-her-name">you</span>.</footer>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+    <img id="lb-img" alt="" />
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="photos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
